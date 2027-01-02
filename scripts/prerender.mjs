@@ -32,6 +32,7 @@ const dados = {
 const seo = `<meta name="description" content="${DESCRICAO}" />
     <meta name="author" content="Lissandro Miranda Rocha" />
     <link rel="canonical" href="${SITE}/" />
+    <meta name="google-site-verification" content="wnRwcPRbgiflCd9xwUkGXHbkuRlAPT1JpgwLSE-5NVA" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="Cadê Meu Pix" />

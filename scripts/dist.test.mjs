@@ -40,3 +40,8 @@ test('a imagem de compartilhamento citada existe', () => {
   const [, url] = ler('index.html').match(/property="og:image" content="([^"]+)"/);
   assert.ok(existsSync(new URL(`../dist${new URL(url).pathname}`, import.meta.url)));
 });
+
+test('só a página inicial leva o código do Search Console', () => {
+  assert.match(ler('index.html'), /<meta name="google-site-verification" content="[\w-]{43}" \/>/);
+  assert.doesNotMatch(ler('login.html'), /google-site-verification/);
+});
