@@ -4,7 +4,7 @@ import { AppSidebar } from './AppSidebar';
 import { Header } from './Header';
 
 const titles: Record<string, string> = {
-  '/': 'Dashboard',
+  '/dashboard': 'Dashboard',
   '/clients': 'Clientes',
   '/charges': 'Cobranças',
   '/calendar': 'Calendário',
@@ -13,7 +13,7 @@ const titles: Record<string, string> = {
 export const AppLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
-  const title = titles[location.pathname] || 'CobraPro';
+  const title = titles[location.pathname] || 'Cadê Meu Pix';
 
   return (
     <div className="min-h-screen bg-background">

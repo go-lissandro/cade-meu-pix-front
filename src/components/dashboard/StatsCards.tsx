@@ -20,12 +20,12 @@ const variantStyles = {
 const StatCard = ({ title, value, icon, variant = 'default' }: StatCardProps) => (
   <Card className="animate-fade-in border-border/50 shadow-sm hover:shadow-md transition-shadow">
     <CardContent className="p-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <div>
           <p className="text-sm text-muted-foreground font-medium">{title}</p>
-          <p className="text-2xl font-bold mt-1 text-foreground">{value}</p>
+          <p className="text-2xl lg:text-xl xl:text-2xl font-bold mt-1 text-foreground whitespace-nowrap">{value}</p>
         </div>
-        <div className={`p-3 rounded-xl ${variantStyles[variant]}`}>
+        <div className={`p-3 lg:p-2 rounded-xl ${variantStyles[variant]}`}>
           {icon}
         </div>
       </div>
@@ -34,7 +34,7 @@ const StatCard = ({ title, value, icon, variant = 'default' }: StatCardProps) =>
 );
 
 export const StatsCards = ({ stats }: { stats: DashboardStats }) => (
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.5fr_1.2fr] gap-4">
     <StatCard title="Pendentes" value={stats.totalPending} icon={<Clock className="h-5 w-5" />} variant="warning" />
     <StatCard title="Pagas" value={stats.totalPaid} icon={<CheckCircle2 className="h-5 w-5" />} variant="success" />
     <StatCard title="Vencidas" value={stats.totalOverdue} icon={<AlertTriangle className="h-5 w-5" />} variant="danger" />

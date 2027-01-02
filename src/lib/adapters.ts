@@ -8,6 +8,7 @@ export interface ApiUser {
   id: string;
   name: string;
   email: string;
+  is_demo?: boolean;
 }
 
 export interface ApiClient {
@@ -70,7 +71,7 @@ const num = (v: string | number | null | undefined) => Number(v ?? 0);
 // A API usa "canceled"; as telas usam "cancelled".
 export const toChargeStatus = (s: ApiCharge['status']): ChargeStatus => (s === 'canceled' ? 'cancelled' : s);
 
-export const toUser = (u: ApiUser): User => ({ id: u.id, name: u.name, email: u.email });
+export const toUser = (u: ApiUser): User => ({ id: u.id, name: u.name, email: u.email, isDemo: u.is_demo ?? false });
 
 export const toClient = (c: ApiClient): Client => ({
   id: c.id,
