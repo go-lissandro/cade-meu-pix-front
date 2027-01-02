@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @layer base {
   :root {
     --background: 210 20% 98%;
@@ -61,8 +59,8 @@
     --sidebar-ring: 199 89% 48%;
     --sidebar-muted: 220 15% 40%;
 
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, monospace;
   }
 
   .dark {

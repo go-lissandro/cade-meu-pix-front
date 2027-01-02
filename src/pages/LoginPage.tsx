@@ -6,13 +6,15 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { DemoButton } from '@/components/DemoButton';
+import { DEMO_MODE } from '@/lib/demo';
 import { useAuth } from '@/contexts/AuthContext';
 
 const LoginPage = () => {
   const { user, login, register } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: string } | null)?.from ?? '/';
+  const from = (location.state as { from?: string } | null)?.from ?? '/dashboard';
 
   const [tab, setTab] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
@@ -66,11 +68,11 @@ const LoginPage = () => {
           <div className="mx-auto w-10 h-10 rounded-lg bg-primary flex items-center justify-center mb-2">
             <Zap className="h-5 w-5 text-primary-foreground" />
           </div>
-          <CardTitle className="text-xl">CobraPro</CardTitle>
+          <CardTitle className="text-xl">Cadê Meu Pix</CardTitle>
           <CardDescription>Controle de cobranças sem complicação</CardDescription>
         </CardHeader>
         <CardContent>
-          <Tabs value={tab} onValueChange={(v) => { setTab(v as 'login' | 'register'); setError(null); }}>
+          {DEMO_MODE ? <DemoButton className="w-full" /> : <Tabs value={tab} onValueChange={(v) => { setTab(v as 'login' | 'register'); setError(null); }}>
             <TabsList className="grid w-full grid-cols-2 mb-4">
               <TabsTrigger value="login">Entrar</TabsTrigger>
               <TabsTrigger value="register">Criar conta</TabsTrigger>
@@ -90,7 +92,7 @@ const LoginPage = () => {
                 {tab === 'login' ? 'Entrar' : 'Criar conta'}
               </Button>
             </form>
-          </Tabs>
+          </Tabs>}
         </CardContent>
       </Card>
     </div>

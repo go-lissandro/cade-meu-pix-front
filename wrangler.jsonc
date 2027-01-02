@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  // O nome vira o endereço: https://cade-meu-pix.<subdomínio da conta>.workers.dev
+  "name": "cade-meu-pix",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /dashboard abre dashboard.html; o que não existe responde 404.html com status 404
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

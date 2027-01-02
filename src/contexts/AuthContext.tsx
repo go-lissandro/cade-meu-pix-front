@@ -9,6 +9,7 @@ interface AuthContextValue {
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
+  enterDemo: () => Promise<void>;
   logout: () => void;
 }
 
@@ -54,8 +55,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     await login(email, password);
   }, [login]);
 
+  // Conta temporária, só deste visitante, criada pela API com dados fictícios
+  const enterDemo = useCallback(async () => {
+    tokenStore.set(await apiRequest<Tokens>('POST', '/auth/demo', undefined, { auth: false }));
+    await loadMe();
+  }, [loadMe]);
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, enterDemo, logout }}>
       {children}
     </AuthContext.Provider>
   );

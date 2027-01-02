@@ -1,4 +1,4 @@
-# CobraPro (Cadê Meu Pix): frontend
+# Cadê Meu Pix: frontend
 
 Painel para controlar clientes, cobranças e pagamentos. Consome a API do repositório [cade-meu-pix](https://github.com/go-lissandro/cade-meu-pix).
 
@@ -15,8 +15,21 @@ npm install
 npm run dev             # http://localhost:8080
 ```
 
+## Publicação
+
+O site vai para a Cloudflare Workers só com arquivos estáticos ([spec](docs/specs/0001-site-publico-com-demo.md)). No painel da Cloudflare, conecte este repositório e use:
+
+| Campo | Valor |
+|-------|-------|
+| Comando de build | `npm run build` |
+| Comando de deploy | `npx wrangler deploy` |
+| Variáveis de build | `VITE_API_URL` (endereço da API com `/api/v1`) e `VITE_DEMO_MODE=true` |
+
+Se o endereço do site não for `cade-meu-pix.lissandroperf7.workers.dev`, defina também `SITE_URL`.
+
 ## Funcionalidades
 
+- Página inicial pública e demonstração sem cadastro, quando `VITE_DEMO_MODE=true`
 - Cadastro e login, com renovação automática do token e logout
 - **Dashboard:** totais por status, valor a receber e cobranças recentes
 - **Clientes:** cadastrar, buscar, inativar e reativar
@@ -36,6 +49,7 @@ npm run dev             # http://localhost:8080
 
 ```bash
 npm test
+npm run build && npm run test:dist   # confere o HTML que vai para o ar
 ```
 
 ## Limitações conhecidas
